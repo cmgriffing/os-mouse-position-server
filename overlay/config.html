@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <title>Trail studio · Mouse trails for OBS</title>
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <header><div class="shell mast"><span class="brand"><i class="mark" aria-hidden="true"></i> Mouse trails</span>
+    <a id="open" target="_blank" rel="noopener">Open overlay <span aria-hidden="true">↗</span></a></div></header>
+  <main class="shell">
+    <h1>Trail studio<span aria-hidden="true">.</span></h1>
+    <p class="intro">Choose a preset for your OBS Browser Source or <a href="#create-overlay">make your own mouse chaser</a>.</p>
+    <div class="workspace">
+      <section class="stage-column" aria-labelledby="preview-title">
+        <div class="stage-frame">
+          <div class="stage-head"><h2 id="preview-title">Preview</h2><button type="button" id="demo">Pause demo</button></div>
+          <div class="stage" id="stage">
+            <canvas id="preview" aria-label="Interactive mouse trail preview"></canvas>
+            <i id="pointer" aria-hidden="true"></i>
+          </div>
+          <div class="stage-foot" id="preview-hint">Move to draw · Click to burst</div>
+        </div>
+        <fieldset class="preset-section"><legend>Trail preset</legend><div id="presets"></div></fieldset>
+      </section>
+      <section class="panel" aria-labelledby="appearance">
+        <h2 id="appearance">Appearance</h2>
+        <div class="row"><label for="color">Trail color</label><div class="color-chip"><input id="color" type="color"><output for="color" id="hex"></output></div></div>
+        <div class="range"><div class="row"><label for="fade">Fade time</label><output for="fade" id="fade-value"></output></div><input id="fade" type="range" min="100" max="1200" step="10"></div>
+        <div class="range"><div class="row"><label for="size">Trail scale</label><output for="size" id="size-value"></output></div><input id="size" type="range" min="0.5" max="3" step="0.1"></div>
+        <div class="row"><label for="bursts" id="press-label">Click bursts</label><input type="checkbox" id="bursts" role="switch"></div>
+        <div class="export">
+          <h2>OBS source</h2>
+          <label for="endpoint">Capture WebSocket</label>
+          <input id="endpoint" spellcheck="false" type="url" required aria-describedby="feedback">
+          <button type="button" id="copy">Copy Browser Source URL <span aria-hidden="true">↗</span></button>
+          <div role="status" id="feedback"></div>
+          <textarea id="manual" aria-label="Browser Source URL to copy manually" readonly hidden></textarea>
+        </div>
+      </section>
+    </div>
+    <section id="create-overlay" class="author-guide" aria-labelledby="author-title">
+      <div>
+        <h2 id="author-title">Make your own mouse chaser</h2>
+        <ol>
+          <li>Open the project repository in a coding agent that can edit the files. If you only have the standalone overlay, open its extracted folder instead.</li>
+          <li>Replace the bracketed text in the prompt with your idea. Describe what someone should see when they move, click, and stop. Copy the prompt and send it to your agent.</li>
+          <li>Serve the edited overlay folder and refresh Trail studio. Pick your new preset, try those three actions, then use <strong>Copy Browser Source URL</strong> to take it into OBS.</li>
+        </ol>
+        <p class="prompt-example"><strong>Example movement</strong><br>“A paper airplane glides past the dot on sharp turns. Clicking drops a landing target. When the pointer rests, the plane circles twice and lands.”</p>
+      </div>
+      <div class="prompt-editor">
+        <label for="agent-prompt">Agent prompt template</label>
+        <textarea id="agent-prompt" rows="11">Add a mouse chaser preset named [name] to Trail studio and the transparent OBS overlay.
+
+Draw [subject, silhouette, colors, and one animation detail]. When the pointer moves, [how it follows, lags behind, or overshoots]. On a press, [reaction and duration]. When the pointer stops, [idle behavior]. Use the color, scale, fade, and click controls for [what each should change].
+
+In the overlay folder, use cat.js as a reference for a character that moves between pointer events, or illustrations.js for a trail drawn along the stroke. Register the preset in styles.js, use the shared renderer.js for the studio and OBS, and give the picker a thumbnail and preview hint.
+
+Use the existing mapped pointer events and transparent canvas. Check quick turns, a stationary pointer, one reaction per press, clicks disabled, and leaving and re-entering the display. Verify that the copied source URL restores the settings. Tell me how to preview the result.</textarea>
+        <button type="button" id="copy-prompt">Copy prompt</button>
+        <span role="status" id="prompt-feedback"></span>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>

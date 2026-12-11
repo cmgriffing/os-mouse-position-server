@@ -1,0 +1,20 @@
+{
+  "name": "os-mouse-position-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc && node scripts/build-native.js",
+    "studio": "node overlay/serve.mjs",
+    "start": "node dist/cli.js",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "dependencies": { "ws": "^8.22.0" },
+  "devDependencies": {
+    "@types/node": "^22.20.2",
+    "@types/ws": "^8.18.1",
+    "typescript": "~5.9.3"
+  }
+}
